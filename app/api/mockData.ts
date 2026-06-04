@@ -1,4 +1,11 @@
 import { FOODS } from "@/app-components/data";
+import { hashPassword } from "@/lib/auth";
+
+export function createId() {
+  return typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+    ? crypto.randomUUID()
+    : `${Date.now()}-${Math.floor(Math.random() * 10000)}`;
+}
 
 export type FoodItem = {
   id: string;
@@ -12,6 +19,7 @@ export type User = {
   id: string;
   name: string;
   email: string;
+  password: string;
   phone?: string;
   address?: string;
 };
@@ -32,12 +40,15 @@ export type Order = {
 };
 
 export const foods: FoodItem[] = [...FOODS];
-export const users: User[] = [];
+export const users: User[] = [
+  {
+    id: createId(),
+    name: "Demo User",
+    email: "demo@fooddelivery.com",
+    password: hashPassword("password123"),
+    phone: "",
+    address: "",
+  },
+];
 export const cartItems: CartItem[] = [];
 export const orders: Order[] = [];
-
-export function createId() {
-  return typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
-    ? crypto.randomUUID()
-    : `${Date.now()}-${Math.floor(Math.random() * 10000)}`;
-}
